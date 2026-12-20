@@ -1,12 +1,12 @@
 {
   "name": "terab-it-multi-session-lab",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "TERAB-IT Multi-Session Lab: consola de pruebas multiusuario con sesiones de navegador aisladas",
   "license": "UNLICENSED",
   "engines": {
-    "node": ">=20"
+    "node": ">=20.12"
   },
   "scripts": {
     "dev:server": "tsx watch server/src/index.ts",
@@ -20,7 +20,9 @@
     "test:e2e": "vitest run tests/e2e",
     "test": "vitest run",
     "poc": "tsx scripts/poc-two-sessions.ts",
-    "bench": "tsx scripts/bench.ts"
+    "bench": "tsx scripts/bench.ts",
+    "doctor": "tsx scripts/doctor.ts",
+    "setup:browser": "playwright install chromium"
   },
   "dependencies": {
     "playwright": "1.63.0",

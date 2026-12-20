@@ -1,10 +1,9 @@
 # Decisiones pendientes del Director
 
-**D-01 — Dónde ejecutar la consola para uso interactivo (CA-15).** En Claude Code Cloud no hay mecanismo autorizado de
-exposición. Opciones, todas requieren su autorización explícita (infraestructura o posible costo):
-1. Un equipo o servidor de pruebas autorizado (no la PC del cliente ni el servidor de ACERP) con Node 20+ y Chromium.
-2. Una máquina virtual en la nube contratada para este fin (introduce costo).
-3. Mantenerlo como herramienta de QA automatizada en Claude Cloud (scripts y pruebas), sin uso interactivo.
+**D-01 — Dónde ejecutar la consola para uso interactivo (CA-15). Decidida (19/12/2026): equipo de pruebas propio.**
+Se descartaron la máquina virtual pagada y el uso solo automatizado. Preparación entregada: `.env`, TLS opcional, rechazo de
+exposición sin cifrar, `npm run doctor` y guía `docs/08-release/instalacion-equipo-pruebas.md`. Pendiente: instalarlo en el
+equipo (el agente no tiene acceso a él) y comprobar CA-15. El equipo debe ser dedicado a pruebas, no la PC del cliente ni el servidor de ACERP.
 
 **D-02 — ACERP TEST.** Entregar la URL de TEST y autorizar agregar su host a la red del entorno de Claude para VAL-ACERP.
 

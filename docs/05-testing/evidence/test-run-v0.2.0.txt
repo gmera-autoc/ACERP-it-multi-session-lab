@@ -1,0 +1,37 @@
+# Ejecución completa v0.2.0 2026-12-19 23:08 AST
+tsc: sin errores
+✓ built in 789ms
+ RUN  v5.1.2 /home/user/acerp-it-multi-session-lab
+ ✓ tests/integration/engine.test.ts (19 tests) 12214ms
+   ✓ sesiones aisladas (5)
+     ✓ CA-01: dos usuarios distintos sin compartir autenticación (entrada real por ratón y teclado) 959ms
+     ✓ MSL-05: también con toque simulado en dispositivo táctil 339ms
+   ✓ refresco (4)
+     ✓ CA-03: refrescar la sesión 03 no recarga las demás 911ms
+     ✓ MSL-17: refresco automático configurable, desactivado por defecto 5031ms
+   ✓ transmisión visual (MSL-18/19) (1)
+     ✓ ocultar una sesión suspende fotogramas sin cerrar ni recargar la página 2420ms
+   ✓ errores y recuperación (4)
+     ✓ MSL-22: pérdida del proceso del navegador -> recuperación con contexto nuevo (requiere autenticarse) 785ms
+   ✓ evidencias (CA-11, MSL-24/26) (1)
+     ✓ captura identificada por sesión y exportable sin datos sensibles 736ms
+ ✓ tests/e2e/console.test.ts (13 tests) 11993ms
+   ✓ consola del Director (E2E) (13)
+     ✓ exige token de acceso y conecta 15 sesiones 1879ms
+     ✓ CA-01/MSL-05: inicia sesión con usuarios distintos desde la consola 867ms
+     ✓ CA-06: modo cuatro con sesiones elegidas (arrastrar y soltar) 1567ms
+     ✓ CA-07: modo general con las 15 sesiones y su estado 2634ms
+     ✓ CA-03: refrescar S03 desde su mosaico no recarga las otras 14 694ms
+     ✓ CA-05/MSL-11: pantalla completa de S07, Escape vuelve a la distribución anterior 931ms
+     ✓ CA-11: captura todas desde la barra superior 1991ms
+ ✓ tests/integration/exposure.test.ts (3 tests) 327ms
+   ✓ exposición fuera del equipo (D-01) (3)
+     ✓ sirve por HTTPS/WSS con cookie Secure 318ms
+ ✓ tests/unit/sanitize.test.ts (4 tests) 39ms
+ ✓ tests/unit/viewTiers.test.ts (6 tests) 32ms
+ ✓ tests/unit/devices.test.ts (4 tests) 6ms
+ ✓ tests/unit/urlPolicy.test.ts (6 tests) 15ms
+ Test Files  7 passed (7)
+      Tests  55 passed (55)
+   Start at  03:08:53
+   Duration  26.88s (tests 94%, import 5%)

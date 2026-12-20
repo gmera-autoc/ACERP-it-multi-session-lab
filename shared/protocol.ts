@@ -76,12 +76,12 @@ export interface Metrics {
   ts: number;
   uptimeSec: number;
   cpuCount: number;
-  loadAvg1: number;
+  loadAvg1: number | null;   // null = no disponible en este sistema operativo (p. ej. Windows)
   memTotalMB: number;
   memAvailableMB: number;
-  labRssMB: number;        // servidor + navegadores (árbol de procesos)
-  browsersRssMB: number;
-  labCpuPct: number;       // % de un núcleo, árbol de procesos
+  labRssMB: number | null;        // servidor + navegadores (árbol de procesos); null si no hay /proc
+  browsersRssMB: number | null;
+  labCpuPct: number | null;       // % de un núcleo, árbol de procesos; null si no hay /proc
   browsers: number;
   contexts: number;
   sessions: { configured: number; connected: number; disconnected: number; error: number; active: number };

@@ -68,9 +68,9 @@ export function StatusBar({ onEvents }: { onEvents: () => void }) {
         <span title="Sesiones configuradas / conectadas / activas">Sesiones {m.sessions.connected}/{m.sessions.configured} · activas {m.sessions.active}</span>
         {m.sessions.error > 0 && <span className="bad-text">{m.sessions.error} con error</span>}
         <span title="Procesos Chromium / contextos aislados">Navegadores {m.browsers} · contextos {m.contexts}</span>
-        <span title="Memoria residente medida del laboratorio (servidor + Chromium)">RAM lab {m.labRssMB} MB</span>
+        <span title="Memoria residente medida del laboratorio (servidor + Chromium)">RAM lab {m.labRssMB != null ? `${m.labRssMB} MB` : 'no disponible'}</span>
         <span title="Memoria disponible del entorno">Disponible {m.memAvailableMB.toLocaleString('es-DO')} / {m.memTotalMB.toLocaleString('es-DO')} MB</span>
-        <span title={`CPU del árbol de procesos del laboratorio (% de un núcleo; ${m.cpuCount} núcleos) · carga 1 min ${m.loadAvg1}`}>CPU {m.labCpuPct}%</span>
+        <span title={`CPU del árbol de procesos del laboratorio (% de un núcleo; ${m.cpuCount} núcleos)${m.loadAvg1 != null ? ` · carga 1 min ${m.loadAvg1}` : ''}`}>CPU {m.labCpuPct != null ? `${m.labCpuPct}%` : 'no disponible'}</span>
       </>}
       <span title="Ida y vuelta consola ↔ laboratorio">Latencia {rtt != null ? `${rtt} ms` : '—'}</span>
       {m && <span title="Tiempo de ejecución del servidor">Activo {fmtTime(m.uptimeSec)}</span>}

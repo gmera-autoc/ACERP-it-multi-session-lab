@@ -2,10 +2,11 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
+import https from 'node:https';
 import path from 'node:path';
 import { WebSocketServer, type WebSocket } from 'ws';
 import type { ClientMsg, Metrics, ServerMsg, SessionState } from '../../shared/protocol';
-import { loadConfig, type LabConfig } from './config';
+import { assertSafeExposure, loadConfig, type LabConfig } from './config';
 import { BrowserPool } from './engine/browserPool';
 import { SessionManager } from './engine/sessionManager';
 import { EvidenceStore, toCsv } from './evidence/evidenceStore';
@@ -24,11 +25,13 @@ const MAX_BUFFERED = 3 * 1024 * 1024;
 interface Client { id: string; ws: WebSocket; pending: Map<string, ServerMsg> }
 
 export async function startLab(cfg: LabConfig = loadConfig()) {
+  assertSafeExposure(cfg);
+  const tls = cfg.tlsCert && cfg.tlsKey ? { cert: fs.readFileSync(cfg.tlsCert), key: fs.readFileSync(cfg.tlsKey) } : null;
   const started = Date.now();
   fs.mkdirSync(cfg.dataDir, { recursive: true });
   const log = new EventLog(cfg.dataDir);
   const policy = new UrlPolicy(cfg.allowedHosts, cfg.subresources);
-  const auth = new LabAuth(cfg.accessToken);
+  const auth = new LabAuth(cfg.accessToken, !!tls);
   const pool = new BrowserPool(cfg.contextsPerBrowser);
   const evidence = new EvidenceStore(cfg.dataDir);
   const sampler = new ProcessSampler();
@@ -88,7 +91,7 @@ export async function startLab(cfg: LabConfig = loadConfig()) {
     res.writeHead(200, { ...SEC_HEADERS, 'content-type': type, 'content-disposition': `attachment; filename="${name}"` }); res.end(body);
   };
 
-  const server = http.createServer(async (req, res) => {
+  const handler: http.RequestListener = async (req, res) => {
     const url = new URL(req.url || '/', 'http://lab');
     const p = url.pathname;
     try {
@@ -140,7 +143,9 @@ export async function startLab(cfg: LabConfig = loadConfig()) {
     } catch (e) {
       json(res, 500, { error: e instanceof Error ? e.message : 'error' });
     }
-  });
+  };
+
+  const server = tls ? https.createServer(tls, handler) : http.createServer(handler);
 
   // ---------------- WebSocket ----------------
   const wss = new WebSocketServer({ noServer: true, maxPayload: 64 * 1024 });
@@ -218,7 +223,7 @@ export async function startLab(cfg: LabConfig = loadConfig()) {
   await new Promise<void>((r) => server.listen(cfg.port, cfg.host, r));
   const addr = server.address();
   const port = typeof addr === 'object' && addr ? addr.port : cfg.port;
-  log.add('sistema', `Laboratorio iniciado en http://${cfg.host}:${port} (contextos por navegador: ${cfg.contextsPerBrowser})`);
+  log.add('sistema', `Laboratorio iniciado en ${tls ? 'https' : 'http'}://${cfg.host}:${port} (contextos por navegador: ${cfg.contextsPerBrowser})`);
 
   const stop = async () => {
     clearInterval(flush); clearInterval(metricsTimer);
@@ -231,9 +236,11 @@ export async function startLab(cfg: LabConfig = loadConfig()) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename)) {
+  // Configuración local opcional en .env (necesaria en Windows, donde `VAR=valor npm start` no existe).
+  try { process.loadEnvFile(path.resolve(import.meta.dirname, '../../.env')); } catch { /* sin .env */ }
   const cfg = loadConfig();
   const lab = await startLab(cfg);
-  console.log(`\nTERAB-IT Multi-Session Lab escuchando en http://${cfg.host}:${lab.port}`);
+  console.log(`\nTERAB-IT Multi-Session Lab escuchando en ${cfg.tlsCert ? 'https' : 'http'}://${cfg.host}:${lab.port}`);
   console.log(`Destinos autorizados: ${cfg.allowedHosts}`);
   if (cfg.tokenGenerated) {
     // El token generado se escribe en un archivo local con permisos 600, no en el registro.

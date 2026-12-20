@@ -15,6 +15,18 @@ export interface LabConfig {
   webDist: string;
   testHooks: boolean;
   connectConcurrency: number;
+  tlsCert?: string;
+  tlsKey?: string;
+  allowInsecureNetwork: boolean;
+}
+
+export const isLoopback = (h: string) => h === '127.0.0.1' || h === 'localhost' || h === '::1';
+
+/** Escuchar en la red sin TLS expondría token y cookie en claro: se exige TLS o una excepción explícita. */
+export function assertSafeExposure(cfg: Pick<LabConfig, 'host' | 'tlsCert' | 'tlsKey' | 'allowInsecureNetwork'>) {
+  if ((cfg.tlsCert && !cfg.tlsKey) || (!cfg.tlsCert && cfg.tlsKey)) throw new Error('MSL_TLS_CERT y MSL_TLS_KEY deben definirse juntos');
+  if (!isLoopback(cfg.host) && !cfg.tlsCert && !cfg.allowInsecureNetwork)
+    throw new Error(`MSL_HOST=${cfg.host} expone la consola en la red sin cifrar. Configure MSL_TLS_CERT y MSL_TLS_KEY, o defina MSL_ALLOW_INSECURE_NETWORK=1 solo en una red de pruebas aislada.`);
 }
 
 export function loadConfig(env = process.env): LabConfig {
@@ -35,5 +47,8 @@ export function loadConfig(env = process.env): LabConfig {
     webDist: path.join(root, 'web/dist'),
     testHooks: env.MSL_TEST_HOOKS === '1',
     connectConcurrency: Math.min(8, Math.max(1, Number(env.MSL_CONNECT_CONCURRENCY || 3))),
+    tlsCert: env.MSL_TLS_CERT || undefined,
+    tlsKey: env.MSL_TLS_KEY || undefined,
+    allowInsecureNetwork: env.MSL_ALLOW_INSECURE_NETWORK === '1',
   };
 }

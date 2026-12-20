@@ -11,7 +11,7 @@ const TP = 4620;
 const out = process.argv[2] || 'docs/05-testing/evidence/bench.json';
 const sampler = new ProcessSampler();
 
-interface Run { label: string; sessions: number; perBrowser: number; browsers: number; startMs: number; idleRssMB: number; streamRssMB: number; cpuIdlePct: number; cpuActivePct: number; latencyP50: number; latencyP95: number; kbPerSec: number; blastRadius: number; allLoggedIn: boolean; isolationOk: boolean }
+interface Run { label: string; sessions: number; perBrowser: number; browsers: number; startMs: number; idleRssMB: number | null; streamRssMB: number | null; cpuIdlePct: number | null; cpuActivePct: number | null; latencyP50: number; latencyP95: number; kbPerSec: number; blastRadius: number; allLoggedIn: boolean; isolationOk: boolean }
 
 const pct = (a: number[], p: number) => { const s = [...a].sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(p * s.length))] ?? 0; };
 

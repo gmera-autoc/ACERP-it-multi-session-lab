@@ -6,9 +6,11 @@ Ejecución completa: `docs/05-testing/evidence/test-run-20261220.txt` (el nombre
 |---|---|---|---|---|
 | Typecheck (`tsc --noEmit`) | todo el repositorio | — | sin errores | — |
 | Unitarias | 4 | 20 | 20 aprobadas | < 1 s |
-| Integración | 1 | 19 | 19 aprobadas | ≈ 12 s |
+| Integración | 2 | 22 | 22 aprobadas | ≈ 12 s |
 | E2E (15 sesiones, consola) | 1 | 13 | 13 aprobadas | ≈ 11 s |
-| **Total** | **6** | **52** | **52 aprobadas, 0 fallidas** | ≈ 27 s con compilación |
+| **Total** | **7** | **55** | **55 aprobadas, 0 fallidas** | ≈ 27 s con compilación |
+
+v0.2.0 agrega `tests/integration/exposure.test.ts` (3): rechazo de red sin TLS, HTTPS/WSS y cookie `Secure`.
 
 ## Defectos encontrados y corregidos durante las pruebas
 

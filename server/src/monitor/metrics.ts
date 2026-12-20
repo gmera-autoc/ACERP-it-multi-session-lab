@@ -47,8 +47,11 @@ export class ProcessSampler {
   private last?: { ticks: number; at: number };
   constructor(private rootPid = process.pid) {}
 
-  sample(): { labRssMB: number; browsersRssMB: number; labCpuPct: number; memTotalMB: number; memAvailableMB: number; loadAvg1: number; cpuCount: number } {
+  sample(): { labRssMB: number | null; browsersRssMB: number | null; labCpuPct: number | null; memTotalMB: number; memAvailableMB: number; loadAvg1: number | null; cpuCount: number } {
     const procs = readProcs();
+    const hasProc = procs.length > 0;
+    const loadAvg1 = process.platform === 'win32' ? null : Math.round(os.loadavg()[0] * 100) / 100;
+    if (!hasProc) return { labRssMB: null, browsersRssMB: null, labCpuPct: null, memTotalMB: Math.round(os.totalmem() / 1048576), memAvailableMB: memAvailableMB(), loadAvg1, cpuCount: os.cpus().length };
     const self = procs.find((p) => p.pid === this.rootPid);
     const kids = descendants(this.rootPid, procs);
     const all = self ? [self, ...kids] : kids;
@@ -63,7 +66,7 @@ export class ProcessSampler {
       labCpuPct: Math.max(0, Math.round(cpu)),
       memTotalMB: Math.round(os.totalmem() / 1048576),
       memAvailableMB: memAvailableMB(),
-      loadAvg1: Math.round(os.loadavg()[0] * 100) / 100,
+      loadAvg1,
       cpuCount: os.cpus().length,
     };
   }

@@ -11,7 +11,7 @@ export class LabAuth {
   private attempts = new Map<string, { n: number; since: number }>();
   private tokenHash: Buffer;
 
-  constructor(token: string) {
+  constructor(token: string, private secure = false) {
     this.tokenHash = crypto.createHash('sha256').update(token).digest();
   }
 
@@ -31,7 +31,7 @@ export class LabAuth {
     if (!crypto.timingSafeEqual(h, this.tokenHash)) return { ok: false, status: 401 };
     const id = crypto.randomBytes(32).toString('base64url');
     this.sessions.set(id, Date.now() + TTL_MS);
-    return { ok: true, cookie: `${COOKIE}=${id}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${TTL_MS / 1000}` };
+    return { ok: true, cookie: `${COOKIE}=${id}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${TTL_MS / 1000}${this.secure ? '; Secure' : ''}` };
   }
 
   logout(req: IncomingMessage): string {

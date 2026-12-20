@@ -28,7 +28,8 @@ Fecha: 19/12/2026, America/Santo_Domingo. Destinatario: evaluación por ChatGPT 
    `test-run-20261220.txt`; `screens/01…06.png` (consola real con 15 sesiones contra el destino sintético).
 10. **Pruebas ejecutadas.** Typecheck sin errores; unitarias 20/20; integración 19/19; E2E 13/13 (≈ 27 s en total).
     Repetidas 52/52 desde un clon limpio del repositorio publicado (`npm ci`), antes del push.
-11. **Criterios de aceptación.** Aprobados: CA-01…CA-14, CA-16, CA-17, CA-18. Bloqueado: CA-15. Fallidos/parciales: ninguno.
+11. **Criterios de aceptación.** Aprobados: CA-01…CA-14, CA-16, CA-17, CA-18. No ejecutado: CA-15 (bloqueado en Claude Cloud;
+    pendiente de instalación en el equipo de pruebas). Fallidos/parciales: ninguno.
     Todos validados contra el destino sintético; VAL-ACERP no ejecutada.
 12. **CPU y memoria (15 sesiones, 3×5).** 2,9 GB RSS; 32 % de un núcleo con actividad (4 vCPU disponibles); latencia
     entrada→fotograma p50 51 ms / p95 67 ms; ≈ 415 KB/s de transmisión en modo general; conexión de las 15 en 0,6 s.
@@ -40,13 +41,14 @@ Fecha: 19/12/2026, America/Santo_Domingo. Destinatario: evaluación por ChatGPT 
     Android/iOS/Safari reales, sin cámara/sensores); una pestaña por sesión; persistencia temporal; sin TLS ni roles en la consola.
 16. **Dependencias.** Node ≥ 20; Playwright 1.63 con Chromium compatible; npm (`ws`, React, Vite, Vitest, lucide-react).
     Sin servicios externos.
-17. **Decisiones pendientes del Director.** D-01 entorno autorizado para uso interactivo; D-02 URL de ACERP TEST y permiso
-    de red para su host; D-04 cámara/geolocalización simuladas. D-03 (repositorio) resuelta: público, ver advertencia.
-18. **Avance sustentado en criterios.** 17 de 18 CA aprobados (94 %). Disponibilidad para uso del Director: 0 % hasta resolver D-01.
+17. **Decisiones del Director.** D-01 decidida: equipo de pruebas propio (preparación entregada en v0.2.0; instalación
+    pendiente). D-03 resuelta: repositorio público. Pendientes: D-02 URL de ACERP TEST; D-04 cámara/geolocalización simuladas.
+18. **Avance sustentado en criterios.** 17 de 18 CA aprobados (94 %). Uso interactivo del Director: pendiente de la instalación en el equipo de pruebas.
 19. **Tiempo estimado.** Suma del tablero ≈ 60 h de desarrollo convencional para el MVP.
 20. **Tiempo real.** ≈ 45 min de reloj en una sesión (19/12/2026, 22:15–23:00 aprox., America/Santo_Domingo).
 21. **Tokens.** No disponibles en este entorno.
-22. **Próximo paso recomendado.** Resolver D-01 (entorno interactivo) y D-02; luego ejecutar VAL-ACERP y el bench contra ACERP TEST.
+22. **Próximo paso recomendado.** Instalar en el equipo de pruebas (`docs/08-release/instalacion-equipo-pruebas.md`), que
+    `npm run doctor` termine en LISTO, comprobar CA-15 y ejecutar VAL-ACERP contra ACERP TEST.
 
 ## Clasificación explícita
 - **Ejecutado y demostrado:** todo lo marcado "Demostrado" en el tablero, incluidos CA-01…14 y 16…18.
@@ -54,4 +56,4 @@ Fecha: 19/12/2026, America/Santo_Domingo. Destinatario: evaluación por ChatGPT 
   "inactiva"/"finalizada", dashboard técnico.
 - **Simulado:** nada del laboratorio. Solo la aplicación de destino es sintética (declarado, ADR-007).
 - **Pendiente:** VAL-ACERP, cámara/geolocalización simuladas.
-- **Bloqueado por infraestructura:** CA-15 (acceso del Director desde su navegador).
+- **Bloqueado por infraestructura:** acceso del Director a la consola dentro de Claude Cloud. Vía elegida: equipo de pruebas propio (instalación pendiente).
