@@ -18,6 +18,17 @@ export interface LabConfig {
   tlsCert?: string;
   tlsKey?: string;
   allowInsecureNetwork: boolean;
+  allowedClients: string[]; // IP de los equipos que pueden abrir la consola; vacío = sin restricción por IP
+}
+
+/** Normaliza IPv4 mapeada en IPv6 (::ffff:192.168.1.5 → 192.168.1.5). */
+export const normalizeIp = (ip: string) => ip.replace(/^::ffff:/i, '').toLowerCase();
+
+/** El equipo local siempre puede entrar; los demás solo si están en la lista (cuando la lista existe). */
+export function clientAllowed(remote: string | undefined, allowed: string[]): boolean {
+  if (!allowed.length) return true;
+  const ip = normalizeIp(remote || '');
+  return ip === '127.0.0.1' || ip === '::1' || allowed.includes(ip);
 }
 
 export const isLoopback = (h: string) => h === '127.0.0.1' || h === 'localhost' || h === '::1';
@@ -47,8 +58,9 @@ export function loadConfig(env = process.env): LabConfig {
     webDist: path.join(root, 'web/dist'),
     testHooks: env.MSL_TEST_HOOKS === '1',
     connectConcurrency: Math.min(8, Math.max(1, Number(env.MSL_CONNECT_CONCURRENCY || 3))),
-    tlsCert: env.MSL_TLS_CERT || undefined,
-    tlsKey: env.MSL_TLS_KEY || undefined,
+    tlsCert: env.MSL_TLS_CERT ? path.resolve(root, env.MSL_TLS_CERT) : undefined,
+    tlsKey: env.MSL_TLS_KEY ? path.resolve(root, env.MSL_TLS_KEY) : undefined,
     allowInsecureNetwork: env.MSL_ALLOW_INSECURE_NETWORK === '1',
+    allowedClients: (env.MSL_ALLOWED_CLIENTS || '').split(',').map((s) => normalizeIp(s.trim())).filter(Boolean),
   };
 }

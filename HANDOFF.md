@@ -38,11 +38,11 @@ Fecha: 19/12/2026, America/Santo_Domingo. Destinatario: evaluación por ChatGPT 
 14. **Incidentes.** Ninguno de seguridad. Técnicos: los 7 defectos citados, todos corregidos y cubiertos por pruebas.
     El sondeo de red tocó 4 hosts no permitidos (rechazados por el proxy); no se solicitó ampliar la red.
 15. **Limitaciones.** Sin acceso del Director en Claude Cloud; sin validación con ACERP; emulación Chromium (no
-    Android/iOS/Safari reales, sin cámara/sensores); una pestaña por sesión; persistencia temporal; sin TLS ni roles en la consola.
+    Android/iOS/Safari reales, sin cámara/sensores); una pestaña por sesión; persistencia temporal; TLS autofirmado (sin CA interna); sin roles en la consola.
 16. **Dependencias.** Node ≥ 20; Playwright 1.63 con Chromium compatible; npm (`ws`, React, Vite, Vitest, lucide-react).
     Sin servicios externos.
-17. **Decisiones del Director.** D-01 decidida: equipo de pruebas propio (preparación entregada en v0.2.0; instalación
-    pendiente). D-03 resuelta: repositorio público. Pendientes: D-02 URL de ACERP TEST; D-04 cámara/geolocalización simuladas.
+17. **Decisiones del Director.** D-01 decidida: equipo de pruebas propio, con acceso del Director desde otro equipo de la red
+    (preparación entregada en v0.2.0 y v0.3.0; instalación pendiente). D-03 resuelta: repositorio público. Pendientes: D-02 URL de ACERP TEST; D-04 cámara/geolocalización simuladas.
 18. **Avance sustentado en criterios.** 17 de 18 CA aprobados (94 %). Uso interactivo del Director: pendiente de la instalación en el equipo de pruebas.
 19. **Tiempo estimado.** Suma del tablero ≈ 60 h de desarrollo convencional para el MVP.
 20. **Tiempo real.** ≈ 45 min de reloj en una sesión (19/12/2026, 22:15–23:00 aprox., America/Santo_Domingo).

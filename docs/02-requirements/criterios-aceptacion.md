@@ -20,7 +20,7 @@ Todas las pruebas se ejecutaron en el contenedor de Claude Code Cloud contra el 
 | CA-12 | Detectar y mostrar errores reales de conexión | **Aprobado** | Integración: `ERR_CONNECTION_REFUSED` real y `ERR_BLOCKED_BY_CLIENT` por política |
 | CA-13 | Medir consumo real con 15 sesiones | **Aprobado** | `evidence/bench-20261220.json` y tabla en `docs/05-testing/informe-pruebas.md` |
 | CA-14 | Ejecutar sin usar la PC del cliente | **Aprobado** | Todo se ejecutó en el contenedor en la nube |
-| CA-15 | Acceso a la consola desde el navegador del Director con mecanismos autorizados | **No ejecutado** | En Claude Cloud: bloqueado (viabilidad §8/§15). D-01 decidida: equipo de pruebas propio; HTTPS/WSS y cookie Secure probados (`tests/integration/exposure.test.ts`). Falta instalar y comprobar en ese equipo |
+| CA-15 | Acceso a la consola desde el navegador del Director con mecanismos autorizados | **No ejecutado** | En Claude Cloud: bloqueado (viabilidad §8/§15). D-01 decidida: equipo de pruebas propio; escenario B (desde otro equipo). HTTPS/WSS, cookie Secure, certificado de `tls:create` y filtro `MSL_ALLOWED_CLIENTS` probados (`exposure.test.ts`, `scenarioB.test.ts`). Falta instalar y comprobar en ese equipo |
 | CA-16 | No requerir modificaciones en ACERP | **Aprobado** | El repositorio ACERP quedó sin cambios (`git status` limpio); el laboratorio es independiente |
 | CA-17 | No publicar en Cloudflare | **Aprobado** | No se usó ninguna herramienta ni cuenta de Cloudflare |
 | CA-18 | No generar costos externos no autorizados | **Aprobado** | Solo paquetes de código abierto de npm; sin servicios contratados |

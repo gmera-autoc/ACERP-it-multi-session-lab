@@ -1,16 +1,17 @@
 # Informe de pruebas — 19/12/2026 (America/Santo_Domingo)
 
-Ejecución completa: `docs/05-testing/evidence/test-run-20261220.txt` (el nombre usa la fecha UTC).
+Ejecución completa más reciente (v0.3.0): `docs/05-testing/evidence/test-run-v0.3.0.txt`. Anteriores: `test-run-20261220.txt` (v0.1, fecha UTC), `test-run-v0.2.0.txt`.
 
 | Suite | Archivos | Pruebas | Resultado | Duración |
 |---|---|---|---|---|
 | Typecheck (`tsc --noEmit`) | todo el repositorio | — | sin errores | — |
 | Unitarias | 4 | 20 | 20 aprobadas | < 1 s |
-| Integración | 2 | 22 | 22 aprobadas | ≈ 12 s |
+| Integración | 4 | 25 | 25 aprobadas | ≈ 13 s |
 | E2E (15 sesiones, consola) | 1 | 13 | 13 aprobadas | ≈ 11 s |
-| **Total** | **7** | **55** | **55 aprobadas, 0 fallidas** | ≈ 27 s con compilación |
+| **Total** | **8** | **58** | **58 aprobadas, 0 fallidas** | ≈ 27 s con compilación |
 
 v0.2.0 agrega `tests/integration/exposure.test.ts` (3): rechazo de red sin TLS, HTTPS/WSS y cookie `Secure`.
+v0.3.0 agrega `tests/integration/scenarioB.test.ts` (3): filtro `MSL_ALLOWED_CLIENTS` (403 por HTTP y WebSocket rechazado aun con cookie válida), certificado de `tls:create` (IP, nombre, CA:FALSE, clave 600, sin sobrescribir) y HTTPS con ese certificado.
 
 ## Defectos encontrados y corregidos durante las pruebas
 

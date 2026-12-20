@@ -47,15 +47,52 @@ Copie `.env.example` como `.env` (este archivo no se sube a Git) y complete:
 ### Escenario A (recomendado): el Director usa la consola en el mismo equipo
 Deje `MSL_HOST=127.0.0.1`. No necesita certificados: el tráfico no sale del equipo.
 
-### Escenario B: el Director entra desde otro equipo de la red
-1. `MSL_HOST=<IP del equipo de pruebas>`.
-2. Certificado TLS: `MSL_TLS_CERT` y `MSL_TLS_KEY` (archivos PEM). Lo ideal es uno emitido por el área de TI interna.
-   Alternativa autofirmada con OpenSSL (incluido en Git para Windows):
-   `openssl req -x509 -newkey rsa:2048 -nodes -keyout lab.key -out lab.crt -days 365 -subj "/CN=<IP>" -addext "subjectAltName=IP:<IP>"`
-   El navegador mostrará una advertencia hasta que se confíe en ese certificado.
-3. Firewall: permitir el puerto 4700 solo desde la IP del equipo del Director.
-4. El laboratorio **se niega a escuchar en la red sin TLS**. `MSL_ALLOW_INSECURE_NETWORK=1` lo permite solo en una red de
-   pruebas aislada; el token y la cookie viajarían sin cifrar.
+### Escenario B (decidido por el Director): entrar desde otro equipo de la red
+El laboratorio corre en el equipo de pruebas; el Director lo usa desde su PC con un navegador normal. Nada se publica
+fuera de la red local, no se usan túneles ni servicios externos.
+
+**En el equipo de pruebas**
+
+1. Averigüe su IP en la red: Windows `ipconfig` (Dirección IPv4); Linux `ip -4 addr`. Conviene que sea fija
+   (reserva DHCP en el router); si cambia, hay que regenerar el certificado.
+2. Genere el certificado (usa el OpenSSL de Git for Windows; no requiere instalar nada más):
+   ```
+   npm run tls:create -- --ip 192.168.1.50
+   ```
+   Crea `certs/lab.crt` y `certs/lab.key` (la carpeta `certs/` no se sube a Git) y muestra la huella SHA-256.
+   Si TI interna emite certificados, use el suyo en su lugar.
+3. Añada a `.env`:
+   ```
+   MSL_HOST=0.0.0.0
+   MSL_TLS_CERT=certs/lab.crt
+   MSL_TLS_KEY=certs/lab.key
+   MSL_ALLOWED_CLIENTS=<IP del equipo del Director>
+   ```
+   `MSL_ALLOWED_CLIENTS` hace que el laboratorio rechace (403) a cualquier otro equipo aunque el firewall quede
+   abierto por error. El propio equipo de pruebas siempre puede entrar.
+4. Firewall: abra el puerto solo para el equipo del Director (ajuste IP y puerto).
+   Windows (PowerShell como administrador):
+   ```
+   New-NetFirewallRule -DisplayName "TERAB-IT MSL" -Direction Inbound -Protocol TCP -LocalPort 4700 -RemoteAddress 192.168.1.20 -Action Allow -Profile Private
+   ```
+   Linux (ufw): `sudo ufw allow from 192.168.1.20 to any port 4700 proto tcp`
+   *Estas órdenes no se ejecutaron en Claude Cloud (no hay equipo de pruebas conectado); verifíquelas en sitio.*
+5. `npm run doctor` debe indicar: certificado vigente, que cubre la IP de red y la lista de equipos autorizados.
+6. `npm start` muestra la dirección: `Desde otro equipo: https://192.168.1.50:4700/`.
+
+**En el equipo del Director (una sola vez)**
+
+7. Copie `certs/lab.crt` (solo el `.crt`; la `.key` nunca sale del equipo de pruebas) y confíe en él:
+   `certutil -user -addstore Root lab.crt`, o doble clic → Instalar certificado → Usuario actual →
+   «Entidades de certificación raíz de confianza». Compare la huella con la que mostró `tls:create`.
+8. Abra `https://<IP del equipo de pruebas>:4700/` en Edge o Chrome; no debe aparecer advertencia. Introduzca el token.
+
+**Notas**
+- El laboratorio **se niega a escuchar en la red sin TLS**. `MSL_ALLOW_INSECURE_NETWORK=1` lo permite solo en una red
+  de pruebas aislada; el token y la cookie viajarían sin cifrar.
+- Con TLS la cookie de sesión se marca `Secure`; además es `HttpOnly` y `SameSite=Strict`, y el WebSocket exige el
+  mismo origen.
+- Para revocar el acceso del Director: quite su IP de `MSL_ALLOWED_CLIENTS` o cambie `MSL_ACCESS_TOKEN` y reinicie.
 
 ## 4. Diagnóstico
 

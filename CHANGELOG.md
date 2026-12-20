@@ -1,5 +1,17 @@
 # Cambios
 
+## 0.3.0 — 19/12/2026 (America/Santo_Domingo)
+- D-01, escenario B decidido: el Director entra desde otro equipo de la red.
+  - `npm run tls:create -- --ip <IP>`: certificado autofirmado con la IP (y opcionalmente el nombre) del equipo de
+    pruebas, usando el OpenSSL de Git for Windows; clave con permisos 600 en `certs/` (excluido de Git).
+  - `MSL_ALLOWED_CLIENTS`: el laboratorio responde 403 (HTTP) y rechaza el WebSocket a cualquier equipo fuera de la
+    lista, aunque tenga una cookie válida. El propio equipo de pruebas siempre entra.
+  - `npm run doctor`: vigencia del certificado, que cubra la IP de escucha o de red, y aviso si no hay lista de equipos.
+  - Rutas relativas en `MSL_TLS_CERT`/`MSL_TLS_KEY` se resuelven desde la carpeta del proyecto; al iniciar en
+    `0.0.0.0` se muestra la dirección para el otro equipo.
+- Guía de instalación: escenario B paso a paso (certificado, `.env`, firewall, confianza en el PC del Director).
+- 3 pruebas nuevas (`scenarioB.test.ts`): 58/58.
+
 ## 0.2.0 — 19/12/2026 (America/Santo_Domingo)
 - D-01 decidida: equipo de pruebas propio. Preparación para ese equipo:
   - Configuración por archivo `.env` (plantilla `.env.example`), necesaria en Windows.

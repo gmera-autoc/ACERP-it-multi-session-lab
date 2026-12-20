@@ -1,0 +1,40 @@
+# Ejecución completa v0.3.0 2026-12-19 23:16 AST
+
+ RUN  v5.1.2 /home/user/acerp-it-multi-session-lab
+
+ ✓ tests/integration/engine.test.ts (19 tests) 12221ms
+   ✓ sesiones aisladas (5)
+     ✓ CA-01: dos usuarios distintos sin compartir autenticación (entrada real por ratón y teclado) 873ms
+     ✓ MSL-05: también con toque simulado en dispositivo táctil 346ms
+   ✓ refresco (4)
+     ✓ CA-03: refrescar la sesión 03 no recarga las demás 908ms
+     ✓ MSL-17: refresco automático configurable, desactivado por defecto 5034ms
+   ✓ transmisión visual (MSL-18/19) (1)
+     ✓ ocultar una sesión suspende fotogramas sin cerrar ni recargar la página 2420ms
+   ✓ errores y recuperación (4)
+     ✓ MSL-22: pérdida del proceso del navegador -> recuperación con contexto nuevo (requiere autenticarse) 812ms
+   ✓ evidencias (CA-11, MSL-24/26) (1)
+     ✓ captura identificada por sesión y exportable sin datos sensibles 786ms
+ ✓ tests/e2e/console.test.ts (13 tests) 12201ms
+   ✓ consola del Director (E2E) (13)
+     ✓ exige token de acceso y conecta 15 sesiones 1855ms
+     ✓ CA-01/MSL-05: inicia sesión con usuarios distintos desde la consola 919ms
+     ✓ CA-06: modo cuatro con sesiones elegidas (arrastrar y soltar) 1543ms
+     ✓ CA-07: modo general con las 15 sesiones y su estado 2665ms
+     ✓ CA-03: refrescar S03 desde su mosaico no recarga las otras 14 718ms
+     ✓ CA-05/MSL-11: pantalla completa de S07, Escape vuelve a la distribución anterior 949ms
+     ✓ CA-11: captura todas desde la barra superior 2038ms
+ ✓ tests/integration/scenarioB.test.ts (3 tests) 1153ms
+   ✓ escenario B: acceso desde otro equipo (3)
+     ✓ tls:create genera certificado con la IP, clave privada protegida y no sobrescribe 1001ms
+ ✓ tests/integration/exposure.test.ts (3 tests) 241ms
+ ✓ tests/unit/sanitize.test.ts (4 tests) 38ms
+ ✓ tests/unit/viewTiers.test.ts (6 tests) 34ms
+ ✓ tests/unit/urlPolicy.test.ts (6 tests) 15ms
+ ✓ tests/unit/devices.test.ts (4 tests) 7ms
+
+ Test Files  8 passed (8)
+      Tests  58 passed (58)
+   Start at  03:15:35
+   Duration  29.29s (tests 92%, import 8%)
+

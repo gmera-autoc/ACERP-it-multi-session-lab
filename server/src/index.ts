@@ -3,10 +3,11 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import https from 'node:https';
+import os from 'node:os';
 import path from 'node:path';
 import { WebSocketServer, type WebSocket } from 'ws';
 import type { ClientMsg, Metrics, ServerMsg, SessionState } from '../../shared/protocol';
-import { assertSafeExposure, loadConfig, type LabConfig } from './config';
+import { assertSafeExposure, clientAllowed, loadConfig, type LabConfig } from './config';
 import { BrowserPool } from './engine/browserPool';
 import { SessionManager } from './engine/sessionManager';
 import { EvidenceStore, toCsv } from './evidence/evidenceStore';
@@ -92,6 +93,10 @@ export async function startLab(cfg: LabConfig = loadConfig()) {
   };
 
   const handler: http.RequestListener = async (req, res) => {
+    if (!clientAllowed(req.socket.remoteAddress, cfg.allowedClients)) {
+      log.add('seguridad', `Conexión rechazada desde ${req.socket.remoteAddress} (no está en MSL_ALLOWED_CLIENTS)`, undefined, 'warn');
+      res.writeHead(403, SEC_HEADERS); res.end('Equipo no autorizado'); return;
+    }
     const url = new URL(req.url || '/', 'http://lab');
     const p = url.pathname;
     try {
@@ -150,7 +155,7 @@ export async function startLab(cfg: LabConfig = loadConfig()) {
   // ---------------- WebSocket ----------------
   const wss = new WebSocketServer({ noServer: true, maxPayload: 64 * 1024 });
   server.on('upgrade', (req, socket, head) => {
-    if (new URL(req.url || '/', 'http://lab').pathname !== '/ws' || !auth.isAuthenticated(req) || !LabAuth.sameOrigin(req)) {
+    if (!clientAllowed(req.socket.remoteAddress, cfg.allowedClients) || new URL(req.url || '/', 'http://lab').pathname !== '/ws' || !auth.isAuthenticated(req) || !LabAuth.sameOrigin(req)) {
       socket.write('HTTP/1.1 401 Unauthorized\r\n\r\n'); socket.destroy(); return;
     }
     wss.handleUpgrade(req, socket, head, (ws) => wss.emit('connection', ws, req));
@@ -240,7 +245,13 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
   try { process.loadEnvFile(path.resolve(import.meta.dirname, '../../.env')); } catch { /* sin .env */ }
   const cfg = loadConfig();
   const lab = await startLab(cfg);
-  console.log(`\nTERAB-IT Multi-Session Lab escuchando en ${cfg.tlsCert ? 'https' : 'http'}://${cfg.host}:${lab.port}`);
+  const scheme = cfg.tlsCert ? 'https' : 'http';
+  console.log(`\nTERAB-IT Multi-Session Lab escuchando en ${scheme}://${cfg.host}:${lab.port}`);
+  if (cfg.host === '0.0.0.0' || cfg.host === '::') {
+    const lan = Object.values(os.networkInterfaces()).flat().filter((i) => i && i.family === 'IPv4' && !i.internal).map((i) => i!.address);
+    for (const ip of lan) console.log(`  Desde otro equipo: ${scheme}://${ip}:${lab.port}/`);
+  }
+  console.log(`Equipos autorizados: ${cfg.allowedClients.length ? `este equipo y ${cfg.allowedClients.join(', ')}` : 'sin restricción por IP'}`);
   console.log(`Destinos autorizados: ${cfg.allowedHosts}`);
   if (cfg.tokenGenerated) {
     // El token generado se escribe en un archivo local con permisos 600, no en el registro.

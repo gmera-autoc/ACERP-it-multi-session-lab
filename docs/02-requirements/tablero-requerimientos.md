@@ -36,5 +36,5 @@ para todo el conjunto, sin registro fiable por fila (se indica "—").
 | MSL-26 | Exportación JSON/CSV/capturas/reporte QA | Media | MSL-24 | Demostrado | Integración | 1 h | — | CA-11 |
 | UX | Interfaz profesional en español, preparada para i18n | Alta | — | Implementado | `web/src/i18n.ts`; capturas | 4 h | — | — |
 | SEC | Controles de seguridad (§14) | Crítica | — | Demostrado (acceso, origen, SSRF, redirecciones, CSV, rutas) | `SECURITY.md` | 3 h | — | — |
-| ACCESO | Consola accesible para el Director | Crítica | Equipo de pruebas (D-01) | Implementado (TLS, `.env`, doctor) · instalación pendiente | `exposure.test.ts`, guía de instalación | 2 h | — | CA-15 |
+| ACCESO | Consola accesible para el Director | Crítica | Equipo de pruebas (D-01) | Implementado (TLS, `tls:create`, `MSL_ALLOWED_CLIENTS`, `.env`, doctor) · escenario B · instalación pendiente | `exposure.test.ts`, `scenarioB.test.ts`, guía de instalación | 2 h | — | CA-15 |
 | VAL-ACERP | Validación contra ACERP TEST | Alta | URL + red permitida | Pendiente | — | 2 h | — | CA-01…13 |

@@ -30,7 +30,7 @@ navegador del Director alcance el puerto. Uso interactivo: equipo de pruebas pro
 ## Variables de entorno
 | Variable | Por defecto | Uso |
 |---|---|---|
-| `MSL_HOST` | `127.0.0.1` | Interfaz de escucha. Exponer requiere autorización y TLS delante |
+| `MSL_HOST` | `127.0.0.1` | Interfaz de escucha. Fuera de 127.0.0.1 exige TLS (ver escenario B en la guía de instalación) |
 | `MSL_PORT` | `4700` | Puerto |
 | `MSL_ACCESS_TOKEN` | generado | Si se genera, se escribe en `data/access-token.txt` (600) |
 | `MSL_ALLOWED_HOSTS` | `127.0.0.1:4600,localhost:4600` | Lista blanca: `host`, `host:puerto`, `*.dominio`, `https://host` |
@@ -40,7 +40,8 @@ navegador del Director alcance el puerto. Uso interactivo: equipo de pruebas pro
 | `MSL_DATA_DIR` | `./data` | Configuración, evidencias, eventos, descargas |
 | `MSL_FIXTURES_DIR` | `./fixtures/uploads` | Archivos de prueba autorizados |
 | `MSL_TEST_HOOKS` | desactivado | `1` solo para pruebas automatizadas |
-| `MSL_TLS_CERT` / `MSL_TLS_KEY` | — | Certificado y clave PEM: sirve HTTPS/WSS y marca la cookie como `Secure` |
+| `MSL_TLS_CERT` / `MSL_TLS_KEY` | — | Certificado y clave PEM (rutas relativas al proyecto): sirve HTTPS/WSS y marca la cookie como `Secure`. Generar con `npm run tls:create -- --ip <IP>` |
+| `MSL_ALLOWED_CLIENTS` | vacío | IP de los equipos que pueden abrir la consola (además del propio equipo); los demás reciben 403 |
 | `MSL_ALLOW_INSECURE_NETWORK` | desactivado | `1` permite escuchar fuera de 127.0.0.1 sin TLS (solo red de pruebas aislada) |
 
 Todas pueden ir en un archivo `.env` en la raíz (plantilla: `.env.example`).
@@ -64,4 +65,4 @@ carga recursos de CDN, `MSL_SUBRESOURCES=public`. 4. Repetir CA-01…CA-13 (VAL-
 - Persistencia temporal: el contenedor y `data/` se pierden al terminar la sesión.
 - Fotogramas en base64 JSON (≈ +33 % de tráfico); los diálogos `prompt` usan el diálogo del navegador del operador.
 - Una pérdida de proceso de navegador afecta hasta 5 sesiones; sus autenticaciones deben repetirse.
-- Sin TLS ni multiusuario con roles en la consola.
+- TLS con certificado autofirmado (o el de TI interna); sin multiusuario con roles en la consola.

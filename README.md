@@ -12,8 +12,8 @@ y pantalla completa. Independiente de ACERP; sirve para cualquier aplicación we
 | MSL-T01 Documentación | Completada (`docs/`) |
 | MSL-T02–T04 Motor, consola, integración | Completadas y probadas |
 | MSL-T05 Escalabilidad 2→15 | Completada con mediciones ([ADR-004](docs/04-decisions/ADR-004-topologia-chromium.md)) |
-| MSL-T06 QA | 55/55 pruebas aprobadas ([informe](docs/05-testing/informe-pruebas.md)) |
-| MSL-T07 Entrega | Publicado en [gmera-autoc/ACERP-it-multi-session-lab](https://github.com/gmera-autoc/ACERP-it-multi-session-lab) (público). D-01 decidida: equipo de pruebas propio; falta instalarlo ([guía](docs/08-release/instalacion-equipo-pruebas.md)) |
+| MSL-T06 QA | 58/58 pruebas aprobadas ([informe](docs/05-testing/informe-pruebas.md)) |
+| MSL-T07 Entrega | Publicado en [gmera-autoc/ACERP-it-multi-session-lab](https://github.com/gmera-autoc/ACERP-it-multi-session-lab) (público). D-01 decidida: equipo de pruebas propio, acceso desde otro equipo (v0.3.0); falta instalarlo ([guía](docs/08-release/instalacion-equipo-pruebas.md)) |
 
 Criterios de aceptación: **17 aprobados, 1 no ejecutado (CA-15: falta instalar en el equipo de pruebas)** — [detalle](docs/02-requirements/criterios-aceptacion.md).
 Validado contra un destino sintético local; la validación con ACERP TEST está pendiente (D-02).

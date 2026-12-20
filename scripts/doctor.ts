@@ -1,11 +1,12 @@
 // Diagnóstico del equipo de pruebas: `npm run doctor`.
 // Verifica lo necesario para ejecutar el laboratorio. Solo lee y prueba; lo único que crea es la carpeta de datos si falta.
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import net from 'node:net';
 import os from 'node:os';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { assertSafeExposure, loadConfig } from '../server/src/config';
+import { assertSafeExposure, isLoopback, loadConfig } from '../server/src/config';
 import { UrlPolicy } from '../server/src/security/urlPolicy';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -31,6 +32,27 @@ try { assertSafeExposure(cfg); add('OK', 'Exposición', `${cfg.tlsCert ? 'https'
 catch (e) { add('FALLO', 'Exposición', (e as Error).message); }
 if (cfg.tlsCert) for (const f of [cfg.tlsCert, cfg.tlsKey!]) {
   try { fs.accessSync(f, fs.constants.R_OK); add('OK', 'TLS', `legible: ${f}`); } catch { add('FALLO', 'TLS', `no se puede leer ${f}`); }
+}
+if (cfg.tlsCert) {
+  try {
+    const x = new crypto.X509Certificate(fs.readFileSync(cfg.tlsCert));
+    const now = Date.now(); const until = Date.parse(x.validTo);
+    if (now < Date.parse(x.validFrom) || now > until) add('FALLO', 'Certificado', `fuera de vigencia (${x.validFrom} → ${x.validTo}); regenere con npm run tls:create -- --ip <IP> --force`);
+    else if (until - now < 30 * 86400_000) add('AVISO', 'Certificado', `vence pronto: ${x.validTo}`);
+    else add('OK', 'Certificado', `vigente hasta ${x.validTo}; válido para ${x.subjectAltName}`);
+    if (!isLoopback(cfg.host) && cfg.host !== '0.0.0.0' && cfg.host !== '::') {
+      const ok = net.isIP(cfg.host) ? x.checkIP(cfg.host) : x.checkHost(cfg.host);
+      add(ok ? 'OK' : 'FALLO', 'Certificado', ok ? `cubre ${cfg.host}` : `no cubre ${cfg.host}; el navegador del Director lo rechazará`);
+    } else if (cfg.host === '0.0.0.0' || cfg.host === '::') {
+      const lan = Object.values(os.networkInterfaces()).flat().filter((i) => i && i.family === 'IPv4' && !i.internal).map((i) => i!.address);
+      const covered = lan.filter((ip) => x.checkIP(ip));
+      add(covered.length ? 'OK' : 'AVISO', 'Certificado', covered.length ? `cubre la IP de red ${covered.join(', ')}` : `no cubre ninguna IP de este equipo (${lan.join(', ') || 'sin IPv4 de red'}); ¿cambió la IP?`);
+    }
+  } catch (e) { add('FALLO', 'Certificado', `no se pudo leer: ${(e as Error).message}`); }
+}
+if (!isLoopback(cfg.host)) {
+  if (cfg.allowedClients.length) add('OK', 'Equipos autorizados', cfg.allowedClients.join(', '));
+  else add('AVISO', 'Equipos autorizados', 'MSL_ALLOWED_CLIENTS vacío: cualquier equipo de la red puede llegar a la pantalla de acceso (sigue haciendo falta el token)');
 }
 if (cfg.tokenGenerated) add('AVISO', 'Token de acceso', 'MSL_ACCESS_TOKEN no definido: se generará uno al iniciar (data/access-token.txt)');
 else if (cfg.accessToken.length < 16) add('AVISO', 'Token de acceso', 'tiene menos de 16 caracteres; use uno más largo');
