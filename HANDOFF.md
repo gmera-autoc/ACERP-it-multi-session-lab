@@ -19,14 +19,15 @@ Fecha: 19/12/2026, America/Santo_Domingo. Destinatario: evaluación por ChatGPT 
 6. **Decisiones arquitectónicas.** ADR-001 stack mínimo (Node/TS, React/Vite, Playwright, `ws`); ADR-002 screencast CDP;
    ADR-003 estado visual desacoplado; ADR-004 5 contextos por navegador (medido); ADR-005 guardia `Fetch`; ADR-006 JSON
    sin base de datos; ADR-007 destino sintético local; ADR-008 token + cookie HttpOnly, escucha local.
-7. **Archivos.** Repositorio nuevo e independiente `terab-it-msl` (82 archivos): `server/src`, `shared`, `web/src`,
+7. **Archivos.** Repositorio independiente [gmera-autoc/ACERP-it-multi-session-lab](https://github.com/gmera-autoc/ACERP-it-multi-session-lab) (público): `server/src`, `shared`, `web/src`,
    `target-app`, `tests`, `scripts`, `fixtures/uploads`, `docs/01–09` y los documentos raíz exigidos.
    ACERP: sin cambios.
-8. **Rama y SHA.** `main`, commit de implementación `2856966abb1c4e7d18bf2397e0e667997b8cb1cf` (este traspaso va en el
-   commit siguiente). **Aún sin remoto**: el repositorio existe solo en el contenedor hasta crear el repositorio GitHub (D-03).
+8. **Rama y SHA.** `main`. El SHA vigente es el último commit de `main` en GitHub (ver CHANGELOG). Historia: implementación
+   `d70ab96`, traspaso `2f72104`, publicación (archivo faltante + documentación) en el commit siguiente.
 9. **Evidencias verificables.** `docs/05-testing/evidence/`: `poc/poc-result.json` y capturas; `bench-20261220.json`;
    `test-run-20261220.txt`; `screens/01…06.png` (consola real con 15 sesiones contra el destino sintético).
 10. **Pruebas ejecutadas.** Typecheck sin errores; unitarias 20/20; integración 19/19; E2E 13/13 (≈ 27 s en total).
+    Repetidas 52/52 desde un clon limpio del repositorio publicado (`npm ci`), antes del push.
 11. **Criterios de aceptación.** Aprobados: CA-01…CA-14, CA-16, CA-17, CA-18. Bloqueado: CA-15. Fallidos/parciales: ninguno.
     Todos validados contra el destino sintético; VAL-ACERP no ejecutada.
 12. **CPU y memoria (15 sesiones, 3×5).** 2,9 GB RSS; 32 % de un núcleo con actividad (4 vCPU disponibles); latencia
@@ -40,18 +41,17 @@ Fecha: 19/12/2026, America/Santo_Domingo. Destinatario: evaluación por ChatGPT 
 16. **Dependencias.** Node ≥ 20; Playwright 1.63 con Chromium compatible; npm (`ws`, React, Vite, Vitest, lucide-react).
     Sin servicios externos.
 17. **Decisiones pendientes del Director.** D-01 entorno autorizado para uso interactivo; D-02 URL de ACERP TEST y permiso
-    de red para su host; D-03 nombre/organización del repositorio remoto; D-04 cámara/geolocalización simuladas.
+    de red para su host; D-04 cámara/geolocalización simuladas. D-03 (repositorio) resuelta: público, ver advertencia.
 18. **Avance sustentado en criterios.** 17 de 18 CA aprobados (94 %). Disponibilidad para uso del Director: 0 % hasta resolver D-01.
 19. **Tiempo estimado.** Suma del tablero ≈ 60 h de desarrollo convencional para el MVP.
 20. **Tiempo real.** ≈ 45 min de reloj en una sesión (19/12/2026, 22:15–23:00 aprox., America/Santo_Domingo).
 21. **Tokens.** No disponibles en este entorno.
-22. **Próximo paso recomendado.** Resolver D-03 (repositorio) para que el código no dependa del contenedor; luego D-01 y
-    ejecutar VAL-ACERP con el bench contra ACERP TEST.
+22. **Próximo paso recomendado.** Resolver D-01 (entorno interactivo) y D-02; luego ejecutar VAL-ACERP y el bench contra ACERP TEST.
 
 ## Clasificación explícita
 - **Ejecutado y demostrado:** todo lo marcado "Demostrado" en el tablero, incluidos CA-01…14 y 16…18.
 - **Implementado sin prueba específica:** detener carga, desconectar, zoom visual, distribuciones 2 y 8, estados
   "inactiva"/"finalizada", dashboard técnico.
 - **Simulado:** nada del laboratorio. Solo la aplicación de destino es sintética (declarado, ADR-007).
-- **Pendiente:** VAL-ACERP, cámara/geolocalización simuladas, repositorio remoto.
+- **Pendiente:** VAL-ACERP, cámara/geolocalización simuladas.
 - **Bloqueado por infraestructura:** CA-15 (acceso del Director desde su navegador).

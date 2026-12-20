@@ -20,6 +20,7 @@ Ejecución completa: `docs/05-testing/evidence/test-run-20261220.txt` (el nombre
 | DEF-04 | Falso aviso de formulario modificado con `<select>` sin opción por defecto | Integración | Detección según `defaultSelected` / índice 0 |
 | DEF-05 | Recuperación colgada tras el fallo: el gancho usaba `Page.crash`, que termina todo el navegador | Integración | Gancho realista `chrome://kill`; cierre con tiempo límite |
 | DEF-06 | Prueba de desplazamiento móvil medía `scrollX` en lugar del viewport visual | Integración | Medición con `visualViewport` |
+| DEF-08 | `server/src/evidence/evidenceStore.ts` excluido del commit por la regla `evidence/` de `.gitignore` | Compilación desde clon limpio antes del push | Regla anclada (`/evidence/`) y archivo agregado |
 | DEF-07 | Redirecciones no interceptadas por `route()` (riesgo SSRF) | Prueba dirigida T00 | Guardia CDP `Fetch` (ADR-005) |
 
 ## Rendimiento medido (CA-13)

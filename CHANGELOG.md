@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.1.1 — 19/12/2026 (America/Santo_Domingo)
+- Publicación en GitHub (D-03). Corregido: `server/src/evidence/evidenceStore.ts` no estaba en el commit inicial porque la regla
+  `evidence/` de `.gitignore` (sin anclar) lo excluía; detectado al compilar desde un clon limpio. Regla anclada a la raíz.
+- Verificación desde clon limpio: typecheck, compilación y 52/52 pruebas.
+
 ## 0.1.0 — 19/12/2026 (America/Santo_Domingo)
 - MSL-T00: informe de viabilidad y PoC de dos sesiones.
 - Motor: 15 sesiones aisladas, pool de Chromium (5 contextos/navegador), screencast CDP por niveles, entrada CDP
