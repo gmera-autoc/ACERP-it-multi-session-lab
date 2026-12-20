@@ -3,7 +3,7 @@
 Estados: **Demostrado** (implementado + prueba automatizada aprobada) · **Implementado** (código y verificación
 manual/visual, sin prueba automatizada específica) · **Parcial** · **Pendiente** · **Bloqueado**.
 Responsable de todas las filas en esta fase: agente Claude Code (desarrollo) / Director (aprobación).
-Tiempo estimado: estimación inicial por requerimiento; tiempo real: la sesión completa duró ≈ 1 h 15 min de reloj
+Tiempo estimado: estimación inicial por requerimiento; tiempo real: la sesión completa duró ≈ 45 min de reloj
 para todo el conjunto, sin registro fiable por fila (se indica "—").
 
 | Código | Descripción | Prioridad | Dependencias | Estado | Evidencia | Est. | Real | Criterio |
