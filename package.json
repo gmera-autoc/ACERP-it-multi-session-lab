@@ -1,0 +1,44 @@
+{
+  "name": "terab-it-multi-session-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "TERAB-IT Multi-Session Lab: consola de pruebas multiusuario con sesiones de navegador aisladas",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev:server": "tsx watch server/src/index.ts",
+    "dev:web": "vite --config web/vite.config.ts",
+    "build": "vite build --config web/vite.config.ts && tsc -p tsconfig.json --noEmit",
+    "start": "tsx server/src/index.ts",
+    "target": "node target-app/server.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:e2e": "vitest run tests/e2e",
+    "test": "vitest run",
+    "poc": "tsx scripts/poc-two-sessions.ts",
+    "bench": "tsx scripts/bench.ts"
+  },
+  "dependencies": {
+    "playwright": "1.63.0",
+    "ws": "8.23.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/ws": "8.18.2",
+    "@vitejs/plugin-react": "6.3.1",
+    "lucide-react": "1.94.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
+  }
+}

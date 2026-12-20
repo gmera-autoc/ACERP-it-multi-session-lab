@@ -1,0 +1,28 @@
+{
+  "launchMs": 470,
+  "auth": [
+    "Bienvenido, recepcion",
+    "Bienvenido, supervisor"
+  ],
+  "cookiePrefixes": [
+    [
+      "sid=150811…"
+    ],
+    [
+      "sid=7231df…"
+    ]
+  ],
+  "localStorage": [
+    "recepcion@1797735192412",
+    "supervisor@1797735192578"
+  ],
+  "isolated": true,
+  "independentReload": true,
+  "screencastFrames": [
+    10,
+    7
+  ],
+  "concurrentScreencast": true,
+  "totalMs": 2508,
+  "ok": true
+}
